@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,3 +31,7 @@ jobs:
 
       - name: Validate repository
         run: npm run validate
+
+      - name: Browser smoke (real Chrome)
+        if: runner.os == 'Linux'
+        run: npm run test:browser

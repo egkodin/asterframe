@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slate | Dispatch queue</title>
+  <style>
+    :root{--ink:#17232a;--muted:#465861;--line:#c5d0d5;--bg:#f4f6f7;--focus:#175bc3;--action:#594104}
+    *,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    .wrap{width:min(72rem,100% - 2rem);margin-inline:auto}
+    header{background:#182c32;color:#fff;padding:.8rem 0}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+    .mark{font-weight:800;letter-spacing:-.02em}.demo{font-size:.84rem;color:#d2e4e6}
+    main{padding-block:clamp(1.25rem,4vw,2.65rem)}
+    h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.12;letter-spacing:-.045em;margin:0}
+    h2{font-size:1.14rem;margin:0}
+    .context{color:var(--muted);margin:.35rem 0 1.35rem}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 1.6rem;background:white;border:1px solid var(--line)}
+    .metrics div{padding:clamp(.65rem,2.5vw,1.15rem)}.metrics div+div{border-left:1px solid var(--line)}
+    .metrics dt{font-size:.83rem;color:var(--muted)}
+    .metrics dd{font-size:clamp(1.4rem,3vw,2rem);font-weight:750;line-height:1.2;margin:.2rem 0 0;font-variant-numeric:tabular-nums}
+    .metrics .review dd{color:var(--action)}
+    .list-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.5rem}
+    .list-head label{font-size:.9rem;font-weight:650}
+    select{padding:.36rem .45rem;border:1px solid #74868e;border-radius:.2rem;font:inherit;color:var(--ink);background:white;min-height:2.3rem}
+    .count,.scroll-note{margin:.25rem 0 .55rem;color:var(--muted);font-size:.84rem}
+    .scroll-note{display:none}
+    .scroll{overflow-x:auto;border:1px solid var(--line);background:white}
+    table{width:100%;border-collapse:collapse;min-width:33rem;text-align:left}
+    th,td{padding:.65rem .85rem;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+    thead th{background:#e8eef0;border-top:0;font-size:.81rem}
+    tbody th{font-weight:650}
+    [data-status="Needs review"]{font-weight:750;color:var(--action)}
+    footer{border-top:1px solid var(--line);padding-block:1rem;font-size:.85rem}footer a{color:#17458d;text-underline-offset:.2em}
+    @media(max-width:40rem){.scroll-note{display:block}}
+  </style>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><span class="mark">Slate / Operations</span><span class="demo">Dispatch demo · Sample data</span></div></header>
+  <main class="wrap">
+    <h1>Dispatch queue</h1>
+    <p class="context">Resolve exceptions before the next pickup at 10:30.</p>
+    <dl class="metrics">
+      <div><dt>Orders today</dt><dd>4</dd></div>
+      <div class="review"><dt>Needs review</dt><dd>1</dd></div>
+      <div><dt>Ready</dt><dd>2</dd></div>
+    </dl>
+    <section aria-labelledby="orders-title">
+      <div class="list-head">
+        <h2 id="orders-title">Orders</h2>
+        <div>
+          <label for="status-filter">Status</label>
+          <select id="status-filter"><option value="">All statuses</option><option>Needs review</option><option>Ready</option><option>Dispatched</option></select>
+        </div>
+      </div>
+      <p id="result-count" class="count" role="status"></p>
+      <p class="scroll-note" id="scroll-note">Scroll the table to see all columns.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="orders-title" aria-describedby="scroll-note">
+        <table>
+          <thead><tr><th scope="col">Order</th><th scope="col">Recipient</th><th scope="col">Items</th><th scope="col">Status</th><th scope="col">Pickup</th></tr></thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="before.html">See the original layout</a></div></footer>
+</body>
+</html>

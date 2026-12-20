@@ -25,6 +25,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 from core import search, DATA_DIR
+from surfaces import infer as infer_surface, resolve as resolve_surface, task_pattern, acceptance
 from reasoning_contract import apply_decision_rules, parse_decision_rules
 
 # Force UTF-8 for stdout/stderr to handle emojis/box-drawing chars on Windows (cp1252 default)
@@ -317,7 +318,7 @@ class DesignSystemGenerator:
         return style
 
     def _multi_domain_search(self, query: str, category: str,
-                             reasoning: dict, style_priority: list = None) -> dict:
+                             reasoning: dict, style_priority: list = None, surface="persuade") -> dict:
         """Execute searches across multiple domains."""
         results = {}
         constraints = " ".join(
@@ -337,6 +338,8 @@ class DesignSystemGenerator:
                     f"{reasoning.get('color_mood', '')} {resolved_query}",
                     domain, config["max_results"])
             elif domain == "landing":
+                if surface != "persuade":
+                    continue
                 # The reasoning pattern is the landing query contract. Mixing the
                 # product prompt into it can push token coverage below the
                 # abstention threshold even when the pattern names an exact row.
@@ -447,7 +450,7 @@ class DesignSystemGenerator:
         return search_result.get("results", [])
 
     def generate(self, query: str, project_name: str = None,
-                 variance: int = None, motion: int = None, density: int = None) -> dict:
+                 variance: int = None, motion: int = None, density: int = None, surface=None) -> dict:
         """Generate complete design system recommendation.
 
         variance/motion/density are optional 1-10 dials (see DIAL_TIERS) that bias
@@ -457,6 +460,8 @@ class DesignSystemGenerator:
         variance_info = _resolve_dial("variance", variance)
         motion_info = _resolve_dial("motion", motion)
         density_info = _resolve_dial("density", density)
+
+        surface, surface_source = resolve_surface(query, surface)
 
         # Step 1: First search product to get category
         product_result = search(query, "product", 1)
@@ -477,7 +482,7 @@ class DesignSystemGenerator:
 
         # Step 3: Multi-domain search with style priority hints
         search_results = self._multi_domain_search(
-            query, category, reasoning, effective_style_priority)
+            query, category, reasoning, effective_style_priority, surface)
         search_results["product"] = product_result  # Reuse product search
 
         # Step 4: Select best matches from each domain using priority
@@ -521,13 +526,16 @@ class DesignSystemGenerator:
         return {
             "project_name": project_name or query.upper(),
             "category": category,
+            "surface": surface,
+            "surface_source": surface_source,
+            "acceptance": acceptance(surface),
             "pattern": {
                 "name": best_landing.get("Pattern Name", reasoning.get("pattern", "Hero + Features + CTA")),
                 "sections": best_landing.get("Section Order", "Hero > Features > CTA"),
                 "cta_placement": best_landing.get("Primary CTA Placement", "Above fold"),
                 "color_strategy": best_landing.get("Color Strategy", ""),
                 "conversion": best_landing.get("Conversion Optimization", "")
-            },
+            } if surface == "persuade" else task_pattern(surface, query),
             "style": {
                 "id": best_style.get("Style ID", "minimalism-and-swiss-style"),
                 "name": best_style.get("Style Category", "Minimalism"),
@@ -693,6 +701,10 @@ def format_ascii_box(design_system: dict) -> str:
 
     # Pattern section
     lines.append(section_header("PATTERN", BOX_WIDTH + 1))
+    if design_system.get("surface"):
+        lines.append(f"│  Surface: {design_system['surface']} ({design_system['surface_source']})".ljust(BOX_WIDTH) + "│")
+        for line in wrap_text("Check: " + design_system['acceptance'], "│     ", BOX_WIDTH):
+            lines.append(line.ljust(BOX_WIDTH) + "│")
     lines.append(f"│  Name: {pattern.get('name', '')}".ljust(BOX_WIDTH) + "│")
     if pattern.get('conversion'):
         lines.append(f"│     Conversion: {pattern.get('conversion', '')}".ljust(BOX_WIDTH) + "│")
@@ -817,6 +829,9 @@ def format_markdown(design_system: dict) -> str:
 
     # Pattern section
     lines.append("### Pattern")
+    if design_system.get("surface"):
+        lines.append(f"- **Surface:** {design_system['surface']} ({design_system['surface_source']})")
+        lines.append(f"- **Acceptance check:** {design_system['acceptance']}")
     lines.append(f"- **Name:** {pattern.get('name', '')}")
     if pattern.get('conversion'):
         lines.append(f"- **Conversion Focus:** {pattern.get('conversion', '')}")
@@ -919,7 +934,7 @@ def format_markdown(design_system: dict) -> str:
 def generate_design_system(query: str, project_name: str = None, output_format: str = "ascii",
                            persist: bool = False, page: str = None, output_dir: str = None,
                            variance: int = None, motion: int = None, density: int = None,
-                           force: bool = False) -> dict:
+                           force: bool = False, surface=None) -> dict:
     """
     Main entry point for design system generation.
 
@@ -942,7 +957,7 @@ def generate_design_system(query: str, project_name: str = None, output_format: 
         persist_design_system(), or None if persist=False)
     """
     generator = DesignSystemGenerator()
-    design_system = generator.generate(query, project_name, variance=variance, motion=motion, density=density)
+    design_system = generator.generate(query, project_name, variance=variance, motion=motion, density=density, surface=surface)
 
     persistence_result = None
     if persist:
@@ -1300,6 +1315,9 @@ def format_master_md(design_system: dict) -> str:
     
     # Layout Pattern
     lines.append("### Page Pattern")
+    if design_system.get("surface"):
+        lines.append(f"**Surface:** {design_system['surface']} ({design_system['surface_source']})")
+        lines.append(f"**Acceptance check:** {design_system['acceptance']}")
     lines.append("")
     lines.append(f"**Pattern Name:** {pattern.get('name', '')}")
     lines.append("")
@@ -1503,7 +1521,8 @@ def _generate_intelligent_overrides(page_name: str, page_query: str, design_syst
     # Search across multiple domains for page-specific guidance
     style_search = search(combined_context, "style", max_results=1)
     ux_search = search(combined_context, "ux", max_results=3)
-    landing_search = search(combined_context, "landing", max_results=1)
+    page_surface = infer_surface(page_name) or design_system.get("surface") or resolve_surface(page_query or "")[0]
+    landing_search = search(combined_context, "landing", max_results=1) if page_surface == "persuade" else {}
     
     # Extract results from search response
     style_results = style_search.get("results", [])
@@ -1557,6 +1576,8 @@ def _generate_intelligent_overrides(page_name: str, page_query: str, design_syst
             components.append(f"Avoid: {dont_text}")
     
     # Extract landing pattern info for section structure
+    if page_surface != "persuade":
+        layout["Sections"] = task_pattern(page_surface, page_name + " " + (page_query or ""))["sections"]
     if landing_results:
         landing = landing_results[0]
         sections = landing.get("Section Order", "")

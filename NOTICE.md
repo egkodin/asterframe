@@ -47,3 +47,8 @@ command names, detector integration, and live runtime remain intentionally
 owned by this integration.
 
 No ownership claim is made over third-party source material. Asterframe is not offered under one blanket license. Preserve applicable upstream notices and verify redistribution rights for each source module before redistributing or incorporating this repository into another product.
+
+
+## Surface-first refresh (2026-12-20)
+
+New surface recipes, example pages, validation cases and guidance are original Asterframe work. The research record in [SOURCE_MAP.md](SOURCE_MAP.md) lists the reviewed snapshots and decisions; it does not change the licenses of existing vendored components or import a third-party image collection. The bundled UI/UX generator, detector and taste test harness were modified; existing notices are retained.

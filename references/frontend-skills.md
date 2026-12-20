@@ -2,7 +2,7 @@
 
 This is a concern index, not an instruction to load every skill. Resolve names from the current session's available-skills catalog, including plugin-qualified names. Read the matching installed `SKILL.md` and only the references needed for the task. Do not assume a cached plugin directory is active. A missing optional specialist falls back to Asterframe's bundled guidance; a missing tool is a reported capability gap.
 
-Asterframe is the explicitly chosen workflow here. Impeccable remains the default elsewhere. A specialist supplies evidence or a bounded capability; it does not start a second design workflow. Respect explicit-only invocation policies. Never silently install tools, add a second component system, generate paid assets, publish private code, or expand a component fix into a site rebuild.
+Asterframe is the explicitly chosen workflow here. A specialist supplies evidence or a bounded capability; it does not start a second design workflow. Respect explicit-only invocation policies. Never silently install tools, add a second component system, generate paid assets, publish private code, or expand a component fix into a site rebuild.
 
 ## Read by command
 
@@ -163,4 +163,4 @@ Icons8 and Ouch share `icons8.json` version 2. Each preserves the other's sectio
 | `setup-pre-commit` | Requested repository hook setup | Existing checks can be run without installing hooks or changing contributor workflow |
 | `penetration-testing-with-strix`, `managed-pentesting-with-strix`, `fix-security-vulnerabilities-with-strix`, `ci-security-scanning-with-strix` | An authorized security test, confirmed vulnerability, or requested CI security integration | These are separate security tasks with their own target/account/data boundaries, not automatic UI QA |
 
-Run the project-required checks and applicable production build for implemented frontend work. Verify the actual critical flow and relevant states in the available browser; use Obscura here and respect tool restrictions. Fix failures and repeat affected checks; stop once acceptance criteria pass. Clearly distinguish source checks, browser rendering, keyboard/touch/device behavior, automated accessibility results, field performance, and deployment. Never report unavailable or unexecuted checks as passing.
+Run the project-required checks and applicable production build for implemented frontend work. Verify the actual critical flow and relevant states in the available browser; respect host capability and authorization. Fix failures and repeat affected checks; stop once acceptance criteria pass. Clearly distinguish source checks, browser rendering, keyboard/touch/device behavior, automated accessibility results, field performance, and deployment. Never report unavailable or unexecuted checks as passing.

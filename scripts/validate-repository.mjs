@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,7 +14,7 @@ const requiredCommands = [
 const requiredReferences = [
   ...requiredCommands,
   'brand', 'product', 'frontend-direction', 'taste', 'operational-core', 'hooks',
-  'genres', 'motion-library', 'effects-catalog',
+  'genres', 'motion-library', 'effects-catalog', 'surface-delivery', 'quality-floor',
 ];
 
 function requirePath(path, type = 'file') {
@@ -45,7 +45,7 @@ function filesUnder(directory) {
 requiredReferences.forEach(name => requirePath(`references/${name}.md`));
 
 const skill = readFileSync(join(root, 'SKILL.md'), 'utf8');
-const frontmatter = skill.match(/^---\n([\s\S]*?)\n---\n/);
+const frontmatter = skill.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
 if (!frontmatter) {
   errors.push('SKILL.md has invalid frontmatter');
 } else {
@@ -73,7 +73,7 @@ const openai = readFileSync(join(root, 'agents/openai.yaml'), 'utf8');
 if (!/display_name: "Asterframe"/.test(openai)) errors.push('agents/openai.yaml display name is stale');
 if (!/default_prompt: ".*\$asterframe/.test(openai)) errors.push('agents/openai.yaml default prompt must mention $asterframe');
 
-const nestedSkills = filesUnder(root).filter(path => relative(root, path) !== 'SKILL.md' && path.endsWith('/SKILL.md'));
+const nestedSkills = filesUnder(root).filter(path => relative(root, path) !== 'SKILL.md' && basename(path) === 'SKILL.md');
 if (nestedSkills.length) errors.push(`nested SKILL.md files: ${nestedSkills.map(path => relative(root, path)).join(', ')}`);
 if (existsSync(join(root, 'reference'))) errors.push('legacy reference/ directory exists; use references/');
 

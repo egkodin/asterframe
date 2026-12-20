@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { INTEGRITY_RULE_IDS, judge, validateAllow } from '../tools/taste/scripts/lib/rules.mjs';
 
 // Smoke tests for the vendored taste-skill v2 runtime: it must keep working from tools/taste/.
@@ -142,7 +142,7 @@ function inspectWithMetrics(cwd, args, frame = {}) {
       }),
     });
   `);
-  return spawnSync(process.execPath, ['--import', adapter, path.join(tools, 'inspect.mjs'), 'https://example.invalid', '--widths', '1440', '--json', ...args], { cwd, encoding: 'utf8' });
+  return spawnSync(process.execPath, ['--import', pathToFileURL(adapter).href, path.join(tools, 'inspect.mjs'), 'https://example.invalid', '--widths', '1440', '--json', ...args], { cwd, encoding: 'utf8' });
 }
 
 test('still and final inspection accept a static typographic page and record their phase', () => withTempDir(cwd => {

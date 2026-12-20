@@ -75,3 +75,21 @@ Nine sources were reviewed at the revisions below. What each contributes, how, a
 | [superdesigndev/superdesign](https://github.com/superdesigndev/superdesign) | `49e2b9dd9615c6dae936b326b1ddb85d4f1d6f19` | AGPL-3.0 (+ enterprise files) | Ideas only, independently written: staged structure → theme → motion → mockup exploration, numbered variant files, compact motion-spec notation (`references/explore.md`, `references/motion-library.md` §2) | No text, prompt, or code copied, keeping Asterframe free of AGPL obligations |
 
 New commands: `direct`, `explore`. New references: `direct`, `explore`, `genres`, `motion-library`, `effects-catalog`. `references/taste.md` is kept as the archived v2-experimental reference.
+
+## Design-source decisions · 2026-12-20
+
+These links pin the default-branch revisions reviewed for this refresh, **not** release tags or claims that existing vendored libraries were re-imported. The new guide, generator behavior and examples independently implement selected ideas. Existing imported software and its notices are recorded separately above and in [NOTICE.md](NOTICE.md).
+
+| Reviewed source | Carry into Asterframe | Deliberately leave out |
+| --- | --- | --- |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb), MIT | Check the actual crop at phone width and follow the primary action | Mandatory images, asset downloads and ornament quotas |
+| [Hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92), MIT | Decide what to preserve before drawing a new composition | Theme rotation or mandatory direction logs |
+| [Impeccable](https://github.com/pbakaus/impeccable/tree/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0 with third-party exceptions | Stable finding identifiers, consequence and reproducible evidence | A second router, hosted review requirement, or taste scores as proof |
+| [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design), skill-specific Apache-2.0 | One observable visual emphasis tied to the subject and audience | Obligatory decoration and marketing copy in a task UI |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c0bde09e2d215e6572682ee278f78f8676465a54), MIT | Match the page's actual job; correct a mismatched recommendation or abstain | Defaulting to a landing page or writing persistent files without a request |
+| [Emil Kowalski’s design engineering skill](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95), MIT | Repeat or interrupt a transition; preserve immediate input and reduced-motion feedback | Imposing a duration recipe on every repeated action |
+| [Vercel Web Design Guidelines wrapper](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97) and [canonical rules](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937), canonical MIT | Tie a defect to a location; exercise focus, gesture alternatives, long content and locale | Fetching unpinned remote instructions at runtime |
+| [Better UI by Jakub Krehel](https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a), MIT | Correct optical alignment, nested shape and pointer behavior after testing the task | Overriding product tokens to meet a universal numeric style target |
+| [Refero Design](https://github.com/referodesign/refero_skill/tree/89174b88275f271584e65c6ee121252de818e5a8), MIT software | Separate a visual reference, a control state, and a multi-step journey; name the adaptation | Mandatory paid access, cloning a screen or redistributing Refero’s visual database |
+
+The UI/UX Pro Max project is published under **nextlevelbuilder**, not the similarly named **nextlevelbuild** account. No material from the latter or from any gated visual library was used.

@@ -6,6 +6,7 @@ All notable changes to Asterframe will be documented in this file.
 
 - Generate distinct page structures and acceptance checks for public pages, operator tools, reading and portfolios. Accept an explicit surface and abstain on ambiguous targets; marketing layouts no longer leak into a dashboard by default.
 - Tighten the entry point, move the production checklist out of the default read, and distinguish borrowed design principles from copied references. Add a pinned decision record for nine upstreams.
+- Keep boot local-only: project documents inform the requested page rather than enforcing a conflicting project-wide register. Remove the dormant legacy network update prompt.
 - Treat missing, unreadable and empty detector input as an error instead of a successful zero-finding scan.
 - Add original working before/after examples, public-CLI regressions, portable contributor checks and a real-browser CI smoke test.
 

@@ -8,6 +8,8 @@ Script output speaks in the toolkit's own terms. Read "SKILL.md step N" as step 
 
 Set `T="${ASTERFRAME_SKILL_DIR}/tools/taste"` and run every command from the project root.
 
+Before adding polish, inspect the intended subject crop at the smallest useful size and actually follow the primary action. If an image is unnecessary, test the hierarchy without one. A hero cannot make up for a misleading destination or a broken flow.
+
 ## 1. Read the brief and the project
 
 Establish what is real: subject, audience, the one action the page must earn, stack, existing brand, and **what imagery truly exists** (own photographs, real product UI, an image tool, or none). State the Design Read in one line; ask only when a missing fact blocks the work.

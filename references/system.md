@@ -7,6 +7,14 @@ description: "UI/UX design intelligence for web and mobile. Searchable local dat
 
 Comprehensive design guide for web and mobile applications. The embedded catalog contains 79 searchable styles (50 active), 192 color palettes, 74 font pairings, 192 product types with reasoning rules, 119 UX guidelines, and 25 chart types across 22 technology stacks. Searchable database with priority-based recommendations and provenance-aware catalog metadata.
 
+## Generate for the actual surface
+
+```bash
+python tools/uiux/scripts/search.py "dispatch queue" --design-system --surface operate --json
+```
+
+Run from the skill root or use its absolute path. `--surface auto` infers the page job from the brief; alternatives are `persuade`, `operate`, `read`, and `experience`. When there is no evidence for a job, the result is `unspecified`, not a landing page. Read `surface_source` and `acceptance` in JSON. Give the generator a more specific target, or use an override, if the inferred result does not fit. No design-system files are written unless you pass `--persist`. Separate page-specific overrides can change the master layout without changing the product identity.
+
 ## When to Apply
 
 This Skill should be used when the task involves **UI structure, visual design decisions, interaction patterns, or user experience quality control**.

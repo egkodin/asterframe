@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spoke House | Landing before</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#172131;font:1rem/1.6 system-ui,sans-serif}
+    header,main,footer{max-width:62rem;margin:auto;padding:1.5rem}header,footer{border-bottom:1px solid #dce1ea}
+    .hero{text-align:center;background:#e8edf7;border-radius:1rem;padding:clamp(2rem,7vw,5rem) 1rem;margin:1.5rem 0}
+    h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:.3rem 0}h2{font-size:1.2rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
+    article{border:1px solid #dce1ea;background:white;border-radius:1rem;padding:1rem}a{color:#143fa0}
+    small{display:block;color:#495c75}
+  </style>
+</head>
+<body>
+  <header><strong>Spoke House</strong><small>Spoke House is fictional. Asterframe example.</small></header>
+  <main>
+    <section class="hero">
+      <h1>Better rides start here</h1>
+      <p>Your local partner for reliable bike servicing.</p>
+      <a href="#services">View services</a>
+    </section>
+    <section id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <div class="grid">
+        <article><h3>Quick check</h3><p>Brakes, tyres and a safety check.</p><strong>€25</strong></article>
+        <article><h3>Workshop tune-up</h3><p>Gears, brakes, drivetrain and a test ride.</p><strong>€65</strong></article>
+      </div>
+    </section>
+    <section id="hours"><h2>Drop-off hours</h2><p>Tuesday–Saturday, 08:00–12:00. No booking needed.</p></section>
+  </main>
+  <footer><a href="after.html">See the redesigned page</a></footer>
+</body>
+</html>

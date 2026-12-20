@@ -2,9 +2,11 @@ Run systematic **technical** quality checks and generate a comprehensive report.
 
 This is a code-level audit, not a design critique. Check what's measurable and verifiable in the implementation.
 
+Make findings repeatable: use a stable name such as `dispatch-filter/no-keyboard-path`, state or file:line, observed consequence, and a way to verify the fix. Put blocked tasks before friction and cosmetic preferences. An untested criterion is unknown, not a pass. Scores, if requested, are secondary.
+
 ## Diagnostic Scan
 
-Run comprehensive checks across 5 dimensions. Score each dimension 0-4 using the criteria below.
+Check the applicable dimensions. Use the scoring rubric only when a comparable scored report was requested.
 
 ### 1. Accessibility (A11y)
 
@@ -61,7 +63,7 @@ Run the bundled detector and verify every finding in context. Look for repeated 
 
 ## Generate Report
 
-### Audit Health Score
+### Optional scored comparison (only on request)
 
 | # | Dimension | Score | Key Finding |
 |---|-----------|-------|-------------|
@@ -78,7 +80,7 @@ Run the bundled detector and verify every finding in context. Look for repeated 
 **Start here.** Pass/fail: does the implementation express a coherent product-specific system? Cite verified evidence and detector findings.
 
 ### Executive Summary
-- Audit Health Score: **??/20** ([rating band])
+- What was actually exercised, what remains unverified, and (if requested) the comparable score
 - Total issues found (count by severity: P0/P1/P2/P3)
 - Top 3-5 critical issues
 - Recommended next steps
@@ -123,7 +125,7 @@ After presenting the summary, tell the user:
 
 > You can ask me to run these one at a time, all at once, or in any order you prefer.
 >
-> Re-run `$asterframe audit` after fixes to see your score improve.
+> Re-run the same task and verify that the observed failure is gone.
 
 **IMPORTANT**: Be thorough but actionable. Too many P3 issues creates noise. Focus on what actually matters.
 

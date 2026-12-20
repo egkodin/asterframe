@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slate | Dashboard before</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#172131;font:1rem/1.6 system-ui,sans-serif}
+    header,main,footer{max-width:62rem;margin:auto;padding:1.5rem}header,footer{border-bottom:1px solid #dce1ea}
+    .hero{text-align:center;background:#e8edf7;padding:clamp(1.5rem,5vw,4rem) 1rem;border-radius:1rem;margin:1rem 0}
+    h1{font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0}.grid{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+    .card{min-width:8rem;border:1px solid #dce1ea;background:white;border-radius:1rem;padding:1rem}
+    .scroll{overflow-x:auto;border:1px solid #dce1ea;background:white}
+    table{width:100%;border-collapse:collapse;min-width:31rem;text-align:left}th,td{padding:.75rem;border-top:1px solid #dce1ea}
+    select{font:inherit}a{color:#143fa0}
+  </style>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header><strong>Slate</strong> · Dispatch demo</header>
+  <main>
+    <div class="hero"><h1>Welcome to your dashboard</h1><p>Manage your dispatch workflow in one place.</p></div>
+    <div class="grid"><span class="card">4 orders</span><span class="card">1 needs review</span><span class="card">2 ready</span></div>
+    <h2 id="orders-title">Orders</h2>
+    <label for="status-filter">Status</label>
+    <select id="status-filter"><option value="">All statuses</option><option>Needs review</option><option>Ready</option><option>Dispatched</option></select>
+    <p id="result-count" role="status"></p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="orders-title">
+      <table>
+        <thead><tr><th scope="col">Order</th><th scope="col">Recipient</th><th scope="col">Items</th><th scope="col">Status</th><th scope="col">Pickup</th></tr></thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer><a href="after.html">See the redesigned dashboard</a></footer>
+</body>
+</html>

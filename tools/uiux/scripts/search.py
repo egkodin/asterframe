@@ -31,6 +31,7 @@ import sys
 import io
 from core import CSV_CONFIG, AVAILABLE_STACKS, MAX_RESULTS, UNTRUNCATED_COLS, search, search_stack
 from design_system import generate_design_system
+from surfaces import SURFACES
 
 # Force UTF-8 for stdout/stderr to handle emojis on Windows (cp1252 default)
 if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
@@ -116,7 +117,11 @@ if __name__ == "__main__":
     parser.add_argument("--motion", type=int, choices=range(1, 11), metavar="1-10", help="MOTION_INTENSITY dial: 1=subtle, 10=complex; pulls a matching GSAP snippet from motion.csv (only with --design-system)")
     parser.add_argument("--density", type=int, choices=range(1, 11), metavar="1-10", help="VISUAL_DENSITY dial: 1=spacious, 10=dense/dashboard; overrides the spacing scale (only with --design-system)")
 
+    parser.add_argument("--surface", choices=("auto", *SURFACES), default="auto",
+                        help="Override the design-system composition, not the product vertical")
     args = parser.parse_args()
+    if args.surface != "auto" and not args.design_system:
+        parser.error("--surface requires --design-system")
 
     # Design system takes priority
     if args.design_system:
@@ -137,6 +142,7 @@ if __name__ == "__main__":
             motion=args.motion,
             density=args.density,
             force=args.force,
+            surface=args.surface,
         )
 
         if args.json:

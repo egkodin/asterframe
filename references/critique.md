@@ -1,6 +1,6 @@
 ### Purpose
 
-Resolve one stable target, run two independent assessments, synthesize a design critique, persist a snapshot, and ask the user what to improve next. The chat response is the primary deliverable; the snapshot is an archive/backlog for future commands.
+Resolve one stable target, run two independent assessments, synthesize a design critique, optionally save a requested snapshot, and ask the user what to improve next. The chat response is the primary deliverable; a saved snapshot is an optional backlog for future commands.
 
 ### Hard Invariants
 
@@ -27,17 +27,7 @@ Resolve one stable target, run two independent assessments, synthesize a design 
 
 ### Assessment Orchestration
 
-Delegate Assessment A and Assessment B to separate sub-agents when possible. They must not see each other's output. Do not show findings to the user until synthesis.
-
-Codex sub-agent gate:
-- If `spawn_agent` is exposed and the user explicitly allowed sub-agents, delegation, or parallel agent work, spawn A and B immediately.
-- If `spawn_agent` is exposed but the user did not explicitly allow sub-agents, ask exactly once: "Asterframe critique is designed to run two independent sub-agents for an unanchored assessment. May I use sub-agents for this critique?" Then stop until the user answers.
-- If allowed, spawn A and B. If declined, run sequentially and report `Assessment independence: degraded (sub-agents declined by user)`.
-- If `spawn_agent` is not exposed, do not ask; run sequentially and report `Assessment independence: degraded (spawn_agent unavailable in this session)`.
-- If spawning fails after permission, run sequentially and report `Assessment independence: degraded (sub-agent spawn failed: <exact error>)`.
-Prefer `fork_context: false` with self-contained prompts containing cwd, target, live URL, references, product context, and output contract. If using `fork_context: true`, omit `agent_type`, `model`, and `reasoning_effort`.
-
-If browser automation is available, each assessment creates its own new tab. Never reuse an existing tab, even if it is already at the right URL.
+First review the user path without detector hints; then check the technical evidence. Run sequentially by default. When the host and user allow independent agents, they may perform the two passes independently. Report the method honestly; do not block a useful review to request extra agents.
 
 ### Assessment A: Design Review
 
@@ -176,9 +166,9 @@ Codex Run Notes are final-chat only. Do not include this section in the persiste
 
 ### Persist the Snapshot
 
-Once the report above is finalized, write it to `.asterframe/critique/` so the user can refer back, and so `$asterframe polish` can pick up the priority issues without a copy-paste.
+Only when the user requested a saved review or trend, write the finalized report to `.asterframe/critique/` so the user can refer back, and so `$asterframe polish` can pick up the priority issues without a copy-paste.
 
-Skip this step if the Setup slug was null (vague or root-level target).
+For a read-only review or a null slug, skip this entire section (including the temp file and trend).
 
 1. **Write the body to a temp file** so you can pipe it to the helper. Use the full critique report (heuristic table, anti-patterns verdict, priority issues, persona red flags, minor observations, and questions), but stop before the "Ask the User" / "Recommended Actions" sections that come later.
 

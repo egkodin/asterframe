@@ -50,14 +50,15 @@ async function handleStdin(options = {}) {
   const chunks = [];
   for await (const chunk of process.stdin) chunks.push(chunk);
   const input = Buffer.concat(chunks).toString('utf-8');
-  try {
-    const parsed = JSON.parse(input);
-    const fp = parsed?.tool_input?.file_path;
-    if (fp && fs.existsSync(fp)) {
-      return HTML_EXTENSIONS.has(path.extname(fp).toLowerCase())
-        ? detectHtml(fp, options) : detectText(fs.readFileSync(fp, 'utf-8'), fp, options);
-    }
-  } catch { /* not JSON */ }
+  if (!input.trim()) throw new Error("No source supplied on stdin");
+  let parsed;
+  try { parsed = JSON.parse(input); } catch { /* raw source */ }
+  const fp = parsed?.tool_input?.file_path;
+  if (typeof fp === 'string') {
+    fs.accessSync(fp, fs.constants.R_OK);
+    return HTML_EXTENSIONS.has(path.extname(fp).toLowerCase())
+      ? detectHtml(fp, options) : detectText(fs.readFileSync(fp, 'utf-8'), fp, options);
+  }
   return detectText(input, '<stdin>', options);
 }
 
@@ -91,6 +92,8 @@ Options:
   --no-design-system  Do not load local DESIGN.md / .asterframe/design.json context
   --help              Show this help message
 
+Exit codes: 0 = scan clean, 1 = input/scan error, 2 = findings.
+
 Project config:
   Respects .asterframe/config.json and .asterframe/config.local.json detector
   settings: detector.ignoreRules, detector.ignoreFiles, detector.ignoreValues,
@@ -99,7 +102,7 @@ Project config:
 Detection modes:
   HTML files     Static HTML/CSS analysis (default, catches linked CSS)
   Non-HTML files Regex pattern matching (CSS, JSX, TSX, etc.)
-  URLs           Inspect with Obscura; this CLI intentionally scans local files only
+  URLs           Use the available browser; this CLI intentionally scans local files only
 
 Examples:
   asterframe detect src/
@@ -141,22 +144,24 @@ async function detectCli() {
   if (helpMode) { printUsage(); process.exit(0); }
 
   let allFindings = [];
+  let scanned = 0;
 
   if (!process.stdin.isTTY && targets.length === 0) {
-    allFindings = await handleStdin(scanOptions);
+    try { allFindings = await handleStdin(scanOptions); }
+    catch (error) { process.stderr.write(`Error: ${error.message}\n`); process.exit(1); }
   } else {
     const paths = targets.length > 0 ? targets : [process.cwd()];
     try {
       for (const target of paths) {
         if (/^https?:\/\//i.test(target)) {
-          process.stderr.write('Error: inspect URL targets with Obscura, then scan the corresponding local source with Asterframe.\n');
+          process.stderr.write('Error: inspect URL targets in a browser, then scan the corresponding local source with Asterframe.\n');
           process.exit(1);
         }
 
         const resolved = path.resolve(target);
         let stat;
         try { stat = fs.statSync(resolved); }
-        catch { process.stderr.write(`Warning: cannot access ${target}\n`); continue; }
+        catch { throw new Error(`Cannot access target: ${target}`); }
 
         if (stat.isDirectory()) {
           // Check for framework dev server config (skip in JSON mode to avoid polluting output)
@@ -167,8 +172,8 @@ async function detectCli() {
               if (probe.listening && probe.matched) {
                 process.stderr.write(
                   `\n${fwConfig.name} dev server detected on localhost:${fwConfig.port}.\n` +
-                  `For more accurate results, scan the running site:\n` +
-                  `  npx asterframe detect http://localhost:${fwConfig.port}\n\n`
+                  `For rendered checks, inspect the running site in a browser:\n` +
+                  `  http://localhost:${fwConfig.port}\n\n`
                 );
               } else if (probe.listening && !probe.matched) {
                 process.stderr.write(
@@ -178,8 +183,8 @@ async function detectCli() {
               } else {
                 process.stderr.write(
                   `\n${fwConfig.name} project detected (${path.basename(fwConfig.configPath)}).\n` +
-                  `Start the dev server and scan via URL for best results:\n` +
-                  `  npx asterframe detect http://localhost:${fwConfig.port}\n\n`
+                  `Start the dev server and inspect its URL in a browser:\n` +
+                  `  http://localhost:${fwConfig.port}\n\n`
                 );
               }
             }
@@ -187,6 +192,7 @@ async function detectCli() {
 
           const files = walkDir(resolved)
             .filter(file => !shouldIgnoreDetectionFile(file, process.cwd(), detectionConfig));
+          scanned += files.length;
           const htmlCount = files.filter(f => HTML_EXTENSIONS.has(path.extname(f).toLowerCase())).length;
 
           // Warn and confirm if scanning many files (static HTML/CSS processes each HTML file)
@@ -231,6 +237,7 @@ async function detectCli() {
           }
         } else if (stat.isFile()) {
           if (shouldIgnoreDetectionFile(resolved, process.cwd(), detectionConfig)) continue;
+          scanned++;
           const ext = path.extname(resolved).toLowerCase();
           if (HTML_EXTENSIONS.has(ext)) {
             allFindings.push(...await detectHtml(resolved, scanOptions));
@@ -239,7 +246,10 @@ async function detectCli() {
           }
         }
       }
-    } finally {
+      if (scanned === 0) throw new Error('No eligible source files in the requested targets');
+    } catch (error) {
+      process.stderr.write(`Error: ${error.message}\n`);
+      process.exit(1); // No partial JSON: callers must never mistake an input error for a clean run.
     }
   }
 

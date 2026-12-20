@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spoke House | Neighbourhood bike repair</title>
+  <style>
+    :root{--ink:#201710;--paper:#f8f2e7;--line:#b3a38f;--accent:#f2bd6d}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+    a{color:inherit;text-underline-offset:.2em}
+    :focus-visible{outline:3px solid #215e37;outline-offset:4px}
+    .wrap{width:min(72rem,100% - 2rem);margin-inline:auto}
+    header{border-bottom:1px solid var(--line);padding-block:1.2rem}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+    .brand{font-weight:850;font-size:1.1rem;letter-spacing:-.03em}.location{font-size:.875rem}
+    .skip{position:absolute;inset:auto auto auto 1rem;transform:translateY(-200%);background:var(--paper);padding:.5rem;z-index:1}
+    .skip:focus{transform:none}
+    .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(1.25rem,5vw,5rem);padding-block:clamp(2.5rem,9vw,7.5rem)}
+    h1,h2{font-family:Georgia,serif;letter-spacing:-.045em}
+    h1{font-size:clamp(2.7rem,8vw,7.4rem);font-weight:500;line-height:.96;margin:.35rem 0 1.4rem;text-wrap:balance}
+    .hero p{max-width:36ch;font-size:1.12rem;margin:0 0 1.5rem}
+    .eyebrow,.figure-id{font:700 .8rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
+    .action{display:inline-block;background:var(--ink);color:var(--paper);padding:.72rem 1.05rem;text-decoration:none;font-weight:650}
+    .action:hover{text-decoration:underline}
+    figure{margin:0;min-width:0;background:var(--accent);border:1px solid var(--ink);padding:.8rem}
+    figure svg{display:block;width:100%;height:auto}
+    figcaption{display:flex;justify-content:space-between;gap:.75rem;border-top:1px solid var(--ink);padding-top:.6rem;flex-wrap:wrap}
+    .services{padding-block:2.6rem;border-top:1px solid var(--line)}
+    .services h2,.hours h2{margin:0 0 1.15rem;font-size:clamp(1.75rem,4vw,3rem);line-height:1.05}
+    .rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem;border-top:1px solid var(--line);padding:1rem 0}
+    .rate h3,.rate p{margin:0}.rate p{margin-top:.18rem}.price{font:700 1.25rem/1.4 ui-monospace,monospace}
+    .hours{background:#e8dfcc;padding:clamp(1rem,5vw,2.4rem);margin-block:0 3rem}
+    .hours p{margin:0}.hours p+p{margin-top:.45rem}
+    footer{border-top:1px solid var(--line);padding-block:1.2rem}footer .wrap{display:flex;gap:.6rem 1.4rem;justify-content:space-between;flex-wrap:wrap}
+    @media(max-width:46rem){.hero{grid-template-columns:1fr}figure{max-width:29rem}}
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap"><span class="brand">Spoke House</span><span class="location">Neighbourhood bike workshop</span></div></header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="main-title">
+      <div>
+        <span class="eyebrow">Brakes · gears · tyres</span>
+        <h1 id="main-title">Back in the saddle.</h1>
+        <p>Bring us a rattling, squeaking or stubborn bike. We’ll take a look while you tell us what’s off.</p>
+        <a class="action" href="#hours">See drop-off hours <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M25 214h310M25 32h310M25 125h310" stroke="#925f30" stroke-width="1" stroke-dasharray="3 7"/>
+          <path d="M179 22v201" stroke="#925f30" stroke-width="1" stroke-dasharray="3 7"/>
+          <g stroke="#201710" stroke-width="3">
+            <circle cx="87" cy="155" r="52"/><circle cx="273" cy="155" r="52"/>
+            <path d="M87 155l49-73 29 73H87l21-31m57 31 64-78h-95m95 0 44 78m-49-91 17-28h21M124 73h24" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="165" cy="155" r="13"/><path d="M165 155l12 19h13"/>
+          </g>
+          <circle cx="87" cy="155" r="3" fill="#201710"/><circle cx="273" cy="155" r="3" fill="#201710"/>
+        </svg>
+        <figcaption class="figure-id"><span>Workshop sketch</span><span>01 / City bike</span></figcaption>
+      </figure>
+    </section>
+    <section class="services" aria-labelledby="rates-title">
+      <h2 id="rates-title">Straightforward repairs.</h2>
+      <div class="rate"><div><h3>Quick check</h3><p>Brakes, tyres and a safety check.</p></div><strong class="price">€25</strong></div>
+      <div class="rate"><div><h3>Workshop tune-up</h3><p>Gears, brakes, drivetrain and a test ride.</p></div><strong class="price">€65</strong></div>
+    </section>
+    <section id="hours" class="hours" aria-labelledby="hours-title">
+      <h2 id="hours-title">Drop-off hours</h2>
+      <p><strong>Tuesday–Saturday, 08:00–12:00.</strong></p><p>No booking needed.</p>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Spoke House is a fictional workshop.</span><a href="before.html">See the original layout</a></div></footer>
+</body>
+</html>

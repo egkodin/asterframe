@@ -11,6 +11,21 @@ One skill, 29 commands, 44 deterministic interface rules, live browser iteration
 
 > **Quick start:** run `npx skills add https://github.com/egkodin/asterframe`, reload your agent harness, then invoke Asterframe for your page or component. Use `init` only when you want project documentation.
 
+## Try it on two real tasks
+
+A landing page for a dispatch tool and the dispatch queue itself need different layouts. Compare the [workshop landing page](examples/landing/after.html) with the [operator dashboard](examples/dashboard/after.html), or [open the before/after pairs](examples/README.md) locally. All use original code and artwork, fictional content, and no external assets.
+
+From the skill root, compare the actual generator outputs:
+
+```sh
+python tools/uiux/scripts/search.py "landing page for a dispatch queue" --design-system --json
+python tools/uiux/scripts/search.py "dispatch queue" --design-system --json
+```
+
+Look at `design_system.surface`, `pattern.sections` and `acceptance`. The first seeks a visitor action; the second supports concrete work. Pass `--surface operate|persuade|read|experience` to resolve an ambiguous brief (choose one value). The local workflow doesn't require an account, API key, or hosted design database.
+
+For contributors: `npm run validate` runs the portable repository checks. `npm run test:browser` runs real Chromium on the examples at 390, 768 and 1440px, exercises keyboard flows, and checks known defects; it requires Node 22+ and a working Chrome/Chromium installation (`CHROME_PATH` can point to it). A clean static scan is not a browser test.
+
 ## Why Asterframe?
 
 AI coding agents can produce working interfaces quickly, but they often converge on the same visual defaults: generic SaaS layouts, unearned gradients, nested cards, weak hierarchy, excessive pills, decorative motion, and vague copy.

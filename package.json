@@ -1,6 +1,6 @@
 {
   "name": "asterframe-skill",
-  "version": "0.2.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Unified design-director skill for AI coding agents.",
   "type": "module",

@@ -2,7 +2,9 @@
 
 All notable changes to Asterframe will be documented in this file.
 
-## Unreleased — surface-first design workflow (0.2.0)
+## 1.5 — 2026-12-20
+
+### Surface-first design workflow
 
 - Generate distinct page structures and acceptance checks for public pages, operator tools, reading and portfolios. Accept an explicit surface and abstain on ambiguous targets; marketing layouts no longer leak into a dashboard by default.
 - Tighten the entry point, move the production checklist out of the default read, and distinguish borrowed design principles from copied references. Add a pinned decision record for nine upstreams.
@@ -10,7 +12,7 @@ All notable changes to Asterframe will be documented in this file.
 - Treat missing, unreadable and empty detector input as an error instead of a successful zero-finding scan.
 - Add original working before/after examples, public-CLI regressions, portable contributor checks and a real-browser CI smoke test.
 
-## Unreleased — contextual design gates
+### Contextual design gates
 
 - Added `inspect.mjs --phase still|final`: reduced-motion composition review before the final page check; final remains the default.
 - Reject integrity rule allowances from CLI, saved direction files and direct rule-engine calls; reject malformed or unknown allowance ids before browser startup.
@@ -18,16 +20,16 @@ All notable changes to Asterframe will be documented in this file.
 - Let the brief, brand, design system and concrete subject-specific rationale justify scoped style exceptions; aligned draw output and critique guidance.
 - Added regression coverage for allowances, imagery, phases, and covered/clipped text through a browser adapter. Updated the vendored-source modification record.
 
-## Unreleased — design-source merge 2026-10-14
+## 1.4 — Previously announced design sources (2026-10-14)
 
-- Added `direct`: art direction for public-facing pages backed by the bundled taste-skill v2 runtime (`tools/taste/`): subject inventory, dealt directions from 247 studied sites, idea and live-thing gates, open-collection imagery with credits, a real-browser inspector at 1440/768/390, screenshot critique, and a required motion layer.
+- Added `direct`: art direction for public-facing pages backed by the bundled taste-skill v2 runtime (`tools/taste/`): subject inventory, dealt directions from 247 studied sites, idea and live-thing gates, open-collection imagery with credits, a real-browser inspector at 1440/768/390, screenshot critique, and optional motion as revised by the contextual design gates above.
 - Added `explore`: two to five divergent, standalone HTML variations staged as structure → theme → motion spec → mockup.
 - Added `references/genres.md` (ten genre identities, 31 product presets), `references/motion-library.md` (tokens, spec notation, transition recipes, 24 text effects, GSAP architecture), and `references/effects-catalog.md` (licence-aware index of motion components, sections, cursors, canvas effects, and shaders).
 - SKILL.md: still-frame test, `MotionConfig reducedMotion="user"`, measured brand-page gate with scoped allowances, open-licence imagery preference.
 - Conflict policy: on brand-register surfaces the taste-skill v2 house rules override genre packs; packs were translated (no mono labels, index numbers, hairlines, outlined boxes, resting shadows, cream/terracotta/violet palettes, styled accent words) and carry no inspector allowances.
 - Smoke tests for the vendored runtime; `check:js` now covers `tools/taste/`.
 
-## Unreleased — source refresh 2026-09-11
+## Earlier source refresh — 2026-09-11
 
 - Refreshed the embedded UI/UX Pro Max catalog, search engine, design-system generator, dark-mode resolution, diagnostics, and data-contract metadata.
 - Updated frontend direction, motion scouting, and anti-slop guidance from their current upstream sources.

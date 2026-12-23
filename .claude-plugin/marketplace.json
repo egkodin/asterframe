@@ -1,0 +1,16 @@
+{
+  "name": "egkodin-asterframe",
+  "owner": {
+    "name": "egkodin"
+  },
+  "plugins": [
+    {
+      "name": "asterframe",
+      "source": "./",
+      "description": "Design, audit, and refine frontend interfaces with one skill."
+    }
+  ],
+  "metadata": {
+    "description": "Install the Asterframe frontend design skill."
+  }
+}

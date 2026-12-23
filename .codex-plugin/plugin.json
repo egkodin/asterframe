@@ -1,0 +1,12 @@
+{
+  "name": "asterframe",
+  "version": "1.5.0",
+  "description": "Design, audit, and refine frontend interfaces with one skill.",
+  "skills": "./.codex-plugin/skills",
+  "interface": {
+    "displayName": "Asterframe",
+    "shortDescription": "Design, audit, and refine frontend interfaces with one skill.",
+    "developerName": "egkodin",
+    "category": "Design"
+  }
+}

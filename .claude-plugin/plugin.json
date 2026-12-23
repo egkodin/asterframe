@@ -1,0 +1,9 @@
+{
+  "name": "asterframe",
+  "version": "1.5.0",
+  "description": "Design, audit, and refine frontend interfaces with one skill.",
+  "skills": "./",
+  "author": {
+    "name": "egkodin"
+  }
+}

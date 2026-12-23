@@ -73,7 +73,9 @@ const openai = readFileSync(join(root, 'agents/openai.yaml'), 'utf8');
 if (!/display_name: "Asterframe"/.test(openai)) errors.push('agents/openai.yaml display name is stale');
 if (!/default_prompt: ".*\$asterframe/.test(openai)) errors.push('agents/openai.yaml default prompt must mention $asterframe');
 
-const nestedSkills = filesUnder(root).filter(path => relative(root, path) !== 'SKILL.md' && basename(path) === 'SKILL.md');
+// Codex requires a child skill directory. Its adapter delegates to the root skill.
+const skillEntries = new Set([join(root, 'SKILL.md'), join(root, '.codex-plugin/skills/asterframe/SKILL.md')]);
+const nestedSkills = filesUnder(root).filter(path => basename(path) === 'SKILL.md' && !skillEntries.has(path));
 if (nestedSkills.length) errors.push(`nested SKILL.md files: ${nestedSkills.map(path => relative(root, path)).join(', ')}`);
 if (existsSync(join(root, 'reference'))) errors.push('legacy reference/ directory exists; use references/');
 
